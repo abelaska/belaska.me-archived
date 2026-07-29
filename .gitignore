@@ -1,12 +1,15 @@
-node_modules
-*~
-*.swp
-*.swo
+.DS_Store
+.remember/
+.worktrees/
+.superpowers/
+.claude/worktrees/
+.claude/settings.local.json
+.codex/*
+!.codex/config.toml
+!.codex/skills/
 
-static/local/custom.css
-build
-tmp
-*.ini
-*.db
-
-bindata.go
+# Provider and local environment state
+.vercel/
+.env
+.env.*
+!.env.example

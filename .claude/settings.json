@@ -1,0 +1,25 @@
+{
+  "model": "opus[1m]",
+  "fallbackModel": ["opus", "sonnet"],
+  "alwaysThinkingEnabled": true,
+  "ultracode": true,
+  "language": "english",
+  "plansDirectory": "docs/claude/plans",
+  "env": {
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
+  },
+  "permissions": {
+    "allow": ["Edit(~/.cache/uv/**)"],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p8)"
+    ]
+  }
+}
