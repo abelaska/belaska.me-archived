@@ -2,13 +2,13 @@
 
 ## Goal
 
-Create a single-page personal homepage for `https://belaska.me`. It should introduce Alois Bělaška, express a little personality, and provide direct links to GitHub and LinkedIn. The site must remain intentionally minimal, responsive, accessible, fast, and easy to deploy on Vercel.
+Create a single-page personal homepage for `https://belaska.me`. It should introduce Alois Bělaška, explain his professional focus, express a little personality, and provide direct links to email, GitHub, and LinkedIn. The site must remain intentionally minimal, responsive, accessible, fast, and easy to deploy on Vercel.
 
 ## Approved Visual Direction
 
-The approved direction combines the **Quiet Center** layout with the **Copper & Linen** palette.
+The approved direction combines the **Quiet Signature** layout with the **Copper & Linen** palette.
 
-The page fills the viewport and places one narrow content group at its visual center. Generous whitespace is part of the design. The hierarchy is limited to the name, one-line bio, and two profile links.
+The page fills the viewport and places one narrow content group at its visual center. Generous whitespace is part of the design. The hierarchy consists of the name, a professional descriptor, a short horizontal rule, the motto, and three contact/profile links. The rule provides a quiet editorial separation between professional context and personality.
 
 The palette is:
 
@@ -19,22 +19,24 @@ The palette is:
 
 Version one uses this single light palette. It does not add an automatic dark theme because the selected colors are an intentional part of the design.
 
-Typography uses the native system sans-serif stack. The name is large and semibold with restrained negative letter spacing. The bio and links use smaller sizes while remaining comfortable to read. No web fonts, interface icons, photos, decorative patterns, or animation are required.
+Typography uses the native system sans-serif stack except for the motto, which uses the native serif stack in italics. The name is large and semibold with restrained negative letter spacing. The professional descriptor and links use smaller sizes while remaining comfortable to read. No web fonts, interface icons, photos, decorative patterns, or animation are required.
 
 ## Content
 
 The visible content is fixed:
 
 - Name: `Alois Bělaška`
-- Bio: `How hard can it be?`
+- Professional descriptor: `Software architect · backend engineer · product builder`
+- Motto: `How hard can it be?`
+- Email: `mailto:alois@belaska.me`
 - GitHub: `https://github.com/abelaska`
 - LinkedIn: `https://www.linkedin.com/in/aloisbelaska`
 
-The links appear side by side beneath the bio, use visible underlines, and navigate normally in the same tab. No email address, résumé, project list, or additional biography is included.
+The links appear in the order Email, GitHub, and LinkedIn beneath the motto. They use concise labels and visible underlines. Email opens the visitor's configured mail client; the profile links navigate normally in the same tab. No résumé, project list, or additional biography is included.
 
 ## Interaction and Accessibility
 
-The document uses semantic `main`, heading, paragraph, and navigation elements. Profile links receive clear hover and keyboard-focus states. Focus must never rely on color alone, and all approved foreground colors must meet WCAG AA contrast against the linen background.
+The document uses semantic `main`, heading, paragraph, separator, and navigation elements. The separator is decorative and hidden from assistive technology. All three links receive clear hover and keyboard-focus states. Focus must never rely on color alone, and all approved foreground colors must meet WCAG AA contrast against the linen background.
 
 The layout remains centered at desktop widths and uses comfortable edge padding on narrow screens. It must work without horizontal scrolling at widths down to 320 pixels. Motion is unnecessary.
 
@@ -51,7 +53,7 @@ There is no JavaScript, package manager, framework, dependency, build step, or r
 The HTML metadata includes:
 
 - Page title: `Alois Bělaška`
-- Description: `How hard can it be?`
+- Description: `Software architect, backend engineer, and product builder.`
 - Canonical URL: `https://belaska.me/`
 - Basic Open Graph title, description, URL, and site type
 - UTF-8 encoding and responsive viewport declaration
@@ -72,7 +74,7 @@ Before completion:
 1. Serve the site locally and confirm it returns a successful response.
 2. Inspect desktop and mobile layouts, including a 320-pixel-wide viewport.
 3. Navigate every interactive element with the keyboard and confirm visible focus.
-4. Verify the exact GitHub and LinkedIn destinations.
+4. Verify the exact email, GitHub, and LinkedIn destinations.
 5. Check approved text and link colors for WCAG AA contrast.
 6. Check the HTML for structural and metadata errors.
 7. Confirm the Vercel deployment succeeds and the deployed page renders correctly.
@@ -83,4 +85,4 @@ Version one excludes a blog, CMS, analytics, contact form, résumé, project gal
 
 ## Acceptance Criteria
 
-The work is complete when the approved content appears in the Quiet Center layout with the Copper & Linen palette, the page is responsive and keyboard-accessible, the two profile links are correct, no runtime dependencies are introduced, and Vercel serves the site successfully.
+The work is complete when the approved content appears in the Quiet Signature layout with the Copper & Linen palette, the page is responsive and keyboard-accessible, the email and two profile links are correct, no runtime dependencies are introduced, and Vercel serves the site successfully.
