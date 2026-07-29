@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 FAVICON = ROOT / "favicon.svg"
 STYLES = ROOT / "styles.css"
+VERCELIGNORE = ROOT / ".vercelignore"
 
 
 def relative_luminance(hex_color):
@@ -88,6 +89,25 @@ class DocumentProbe(HTMLParser):
 
 
 class SiteMarkupTests(unittest.TestCase):
+    def test_vercel_payload_excludes_nonproduction_directories(self):
+        self.assertTrue(VERCELIGNORE.exists(), ".vercelignore must exist")
+        entries = {
+            line.strip().rstrip("/")
+            for line in VERCELIGNORE.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        }
+        self.assertTrue(
+            {
+                ".claude",
+                ".codex",
+                ".remember",
+                ".superpowers",
+                ".worktrees",
+                "docs",
+                "tests",
+            }.issubset(entries)
+        )
+
     def load_styles(self):
         self.assertTrue(STYLES.exists(), "styles.css must exist")
         return STYLES.read_text(encoding="utf-8").lower()
