@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -7,6 +8,24 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 FAVICON = ROOT / "favicon.svg"
+STYLES = ROOT / "styles.css"
+
+
+def relative_luminance(hex_color):
+    channels = [int(hex_color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+    linear = [
+        channel / 12.92
+        if channel <= 0.04045
+        else ((channel + 0.055) / 1.055) ** 2.4
+        for channel in channels
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast_ratio(first, second):
+    lighter = max(relative_luminance(first), relative_luminance(second))
+    darker = min(relative_luminance(first), relative_luminance(second))
+    return (lighter + 0.05) / (darker + 0.05)
 
 
 class DocumentProbe(HTMLParser):
@@ -69,6 +88,49 @@ class DocumentProbe(HTMLParser):
 
 
 class SiteMarkupTests(unittest.TestCase):
+    def load_styles(self):
+        self.assertTrue(STYLES.exists(), "styles.css must exist")
+        return STYLES.read_text(encoding="utf-8").lower()
+
+    def test_css_uses_exact_approved_palette_with_aa_contrast(self):
+        css = self.load_styles()
+        expected = {
+            "background": "#f4ede5",
+            "foreground": "#2a1d18",
+            "muted": "#725b50",
+            "accent": "#963f25",
+        }
+
+        actual = {}
+        for name, value in expected.items():
+            match = re.search(rf"--{name}:\s*(#[0-9a-f]{{6}})", css)
+            self.assertIsNotNone(match, f"missing --{name} CSS variable")
+            actual[name] = match.group(1)
+            self.assertEqual(actual[name], value)
+
+        for name in ("foreground", "muted", "accent"):
+            self.assertGreaterEqual(
+                contrast_ratio(actual[name], actual["background"]),
+                4.5,
+                f"{name} must meet WCAG AA against the background",
+            )
+
+    def test_css_contains_layout_focus_and_mobile_contracts(self):
+        css = self.load_styles()
+        for requirement in (
+            "min-height: 100svh",
+            "place-items: center",
+            ".profile",
+            ".signature",
+            ".links",
+            "a:focus-visible",
+            "@media (max-width: 30rem)",
+        ):
+            self.assertIn(requirement, css)
+
+        for forbidden in ("@import", "url(", "transition:", "animation:", "prefers-color-scheme"):
+            self.assertNotIn(forbidden, css)
+
     def load_document(self):
         self.assertTrue(INDEX.exists(), "index.html must exist")
         source = INDEX.read_text(encoding="utf-8")
